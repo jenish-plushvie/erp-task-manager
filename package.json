@@ -1,0 +1,103 @@
+{
+  "name": "erp-task-manager",
+  "displayName": "ERP Task Manager",
+  "description": "This tool will help developers manage their ERPNext tasks directly from the code editor.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:taskView",
+    "onCommand:erp-task-manager.helloWorld",
+    "onCommand:erp-task-manager.login",
+    "onCommand:erp-task-manager.changeStatus",
+    "onCommand:erp-task-manager.openTask",
+    "onCommand:erp-task-manager.filters"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "erp-task-manager.helloWorld",
+        "title": "Hello World"
+      },
+      {
+        "command": "erp-task-manager.login",
+        "title": "ERP: Login"
+      },
+      {
+        "command": "erp-task-manager.changeStatus",
+        "title": "ERP: Change Task Status"
+      },
+      {
+        "command": "erp-task-manager.refresh",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "erp-task-manager.openTask",
+        "title": "Open Task"
+      },
+      {
+        "command": "erp-task-manager.filters",
+        "title": "Filters"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "erpnext",
+          "title": "ERP",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "erpnext": [
+        {
+          "id": "taskView",
+          "name": "My Tasks"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "erp-task-manager.refresh",
+          "when": "view == taskView",
+          "group": "navigation"
+        },
+        {
+          "command": "erp-task-manager.filters",
+          "when": "view == taskView",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.125.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}
